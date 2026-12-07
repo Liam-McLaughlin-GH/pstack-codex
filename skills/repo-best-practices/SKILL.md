@@ -22,15 +22,22 @@ The command resolves the installed skill after activation, even when the target 
 | --- | --- | --- |
 | Django, DRF, models, ViewSets, serializers, services, Celery, durable records, permissions, API contracts, ledger, or backend tests | `web-app` | Check the domain owner, not only the URL prefix. Postgres and backend contracts are authoritative for durable behavior. |
 | React, Next.js, mobile, desktop, shared client core, repositories, service hooks, or client tests with modern client context | `showpass-frontend` | Keep routes thin. Follow `API -> Repository -> Service Hook -> use-case/composition hook -> UI`; inspect the backend contract first. |
-| AngularJS, Django templates, `apps/main/static`, Gulp, redirects, embedded pages, or legacy bridge code | `web-app` | This is a legacy frontend surface in the backend repository, not a reason to move the change to the modern frontend monorepo. |
+| AngularJS, Django templates, `apps/main/static`, Gulp, redirects, embedded pages, or legacy bridge code | `web-app` for source tracing | The AngularJS organizer dashboard is deprecated as of December 2026. Use it for read-only parity or fallback investigation; new `/manage/` UI work belongs in `showpass-frontend`. An emergency legacy-only patch requires explicit human authorization. |
 | Fabric/Fabric3, source-shaped `fab demo|beta|live <task>` commands, Kubernetes, Jinja, `gcloud`, `kubectl`, ingress, rollout, monitoring, HPA, KEDA, or environment configuration | `web-k8s` | Select the environment first. Treat deployment commands as operational actions requiring explicit authorization. |
 | A backend contract plus a modern client plus deployment or ingress changes | Split by owner | Trace backend contract first, then the client adapter, then deployment configuration. Include only repositories whose source actually changes. |
 
 Do not infer ownership from a ticket label, API prefix, package name, or a neighboring repository. Read the current root guidance and the smallest relevant architecture/domain document when the helper is insufficient.
 
-Explicit legacy terms take precedence over generic `frontend` or `client` wording. Generic `frontend` and `client` terms are not modern-owner evidence by themselves: modern routing requires a distinct React, Next.js, mobile, desktop, or named modern-frontend signal. A request that names AngularJS, a Django template, the legacy bridge, Gulp, or `apps/main/static` stays in `web-app`; it becomes `mixed` only when it also names a distinct modern signal. Generic `page`, `route`, `template`, and `repository` terms need the surrounding Django or modern-client context before they select an owner.
+For source tracing, explicit legacy terms take precedence over generic `frontend` or `client` wording. This identifies the source owner; it does not authorize editing deprecated UI. Generic `frontend` and `client` terms are not modern-owner evidence by themselves: modern routing requires a distinct React, Next.js, mobile, desktop, or named modern-frontend signal. A request that names AngularJS, a Django template, the legacy bridge, Gulp, or `apps/main/static` stays in `web-app`; it becomes `mixed` only when it also names a distinct modern signal. Generic `page`, `route`, `template`, and `repository` terms need the surrounding Django or modern-client context before they select an owner.
 
 Deployment routing is bounded. A source-shaped `fab demo|beta|live <task>` command, Fabric3, an environment-selection phrase, or a deployment verb paired with a documented environment or target selects `web-k8s`. Bare `demo`, `beta`, `live`, `production`, and `deploy` remain unknown until their context establishes the deployment boundary.
+
+The December 2026 ownership change is recorded in the backend
+[deprecation PR](https://bitbucket.org/showpass/web-app/pull-requests/12866).
+For backend behavior, load the current `.agents/skills/service-rail/SKILL.md`.
+Its references now use `boundaries-and-errors.md`,
+`consistency-locks-and-effects.md`, and `patterns-and-refactoring.md`.
+Do not rely on the removed `decisions.md` or `examples.md` templates.
 
 ## Trace the request flow
 
@@ -67,7 +74,7 @@ $PY -m tools.api_surface --check
 
 Resolve `PY` once from the web-app checkout. Use `PY=python` only when the active virtualenv belongs to that checkout; otherwise select the first executable at `.venv/bin/python`, `venv/bin/python`, or `venv3.*/bin/python`. Do not fall back to system Python. Verify `$PY --version` and the Django import before running the checks. Backend integration behavior such as basket, checkout, permission, serializer, or database effects needs a routed integration test where applicable. Do not substitute a bare full suite for a focused proof.
 
-For legacy AngularJS, Django template, or asset changes, use the source-documented Gulp commands and inspect the management commands before assuming a plain `collectstatic` path:
+Run legacy AngularJS Gulp commands only for an explicitly authorized legacy static asset change. Read the current backend `docs/domains/frontend_public_dashboard_and_sdk.md` first; routine modern dashboard changes do not require these commands:
 
 ```sh
 $PY manage.py gulp_test

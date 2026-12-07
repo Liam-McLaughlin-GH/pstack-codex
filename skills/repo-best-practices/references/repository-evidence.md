@@ -4,6 +4,20 @@ Snapshot date: 2026-09-22.
 
 This is a concise, source-backed register for the Codex-native `repo-best-practices` skill. It records read-only observations from the named repositories at exact revisions. Line ranges are anchors for the inspected checkout; refresh them when the revision changes.
 
+## December 7, 2026 routing refresh
+
+Backend `develop` was inspected at `e95240ce852be97221385914fec2d800b86290cb`.
+Its `AGENTS.md`, `docs/domains/frontend_public_dashboard_and_sdk.md`, and
+`.agents/skills/service-rail/SKILL.md` establish the current routing and service
+references used by the skill. [Source snapshot](https://bitbucket.org/showpass/web-app/src/e95240ce852be97221385914fec2d800b86290cb/)
+
+The September rows below remain historical evidence. Their legacy Gulp commands
+do not authorize routine AngularJS changes. New organizer UI belongs in the
+modern frontend; emergency legacy-only changes need explicit human authority.
+The current source adds closed service commands and semantic exception mapping.
+No application checks, infrastructure inspection, or deployment ran for this
+refresh.
+
 ## Provenance
 
 The pinned upstream pstack checkout was inspected at `53e579f1481697931fc44f5445171397cfa2b24b`. Its `README.md` and `LICENSE` identify the pstack project and MIT licensing. The pinned tree has no `repo-best-practices` skill path, so this is a new Codex-native skill rather than a direct port. The implementation keeps upstream provenance in this note and does not copy upstream runtime-specific instructions into the active skill.
