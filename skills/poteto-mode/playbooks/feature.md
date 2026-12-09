@@ -1,5 +1,7 @@
 ### Feature
 
+Use the agy investigation route for a contested decision and the QA route when the build and expected behavior are known. See [Antigravity delegation](../references/agy.md).
+
 You own the design and the implementation review. Build from a named data
 shape, not a pile of conditionals.
 

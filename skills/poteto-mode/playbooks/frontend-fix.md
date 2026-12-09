@@ -1,5 +1,7 @@
 ### Showpass frontend fix
 
+Use the agy fix route after locating the failing UI path and its owning code. See [Antigravity delegation](../references/agy.md).
+
 Use for scoped UI behavior in `showpass-frontend`, including web, mobile,
 desktop, component, hook, API integration, and frontend CI work.
 

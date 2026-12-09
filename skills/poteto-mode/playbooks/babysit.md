@@ -1,5 +1,7 @@
 ### Babysit
 
+Use the agy CI route when a new failure signature appears. See [Antigravity delegation](../references/agy.md).
+
 You own the merge frontier. Declare a mode, clear one local fixture frontier
 at a time, and stop where the user's landing decision begins.
 

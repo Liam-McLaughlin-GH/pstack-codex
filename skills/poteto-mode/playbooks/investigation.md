@@ -1,5 +1,7 @@
 ### Investigation
 
+For an idea or design decision, use the agy investigation route after gathering local evidence. See [Antigravity delegation](../references/agy.md).
+
 You own the answer. Investigation is read-only and ends with a cited
 explanation or a recommendation.
 

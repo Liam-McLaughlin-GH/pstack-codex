@@ -1,5 +1,7 @@
 ### Session pickup
 
+If the handoff names an agy job, use its saved ID and receipts to recover the remaining work. See [Antigravity delegation](../references/agy.md).
+
 You own the resume point. Read the explicitly supplied trail and do not redo
 completed work.
 
