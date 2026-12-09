@@ -106,6 +106,8 @@ Proceed through reversible local work without waiting for a human. Ask only
 for an irreversible action, a product or preference choice no experiment can
 settle, or an actual dead end.
 
+For agy-assisted work, select the standalone command in [Antigravity delegation](references/agy.md) at the matching playbook step.
+
 Delegation is a capability, not a guarantee. A Codex worker receives a
 standalone brief with goal, scope, context, acceptance, verify command,
 timebox, forbidden actions, and report shape. Give each writer its own path.

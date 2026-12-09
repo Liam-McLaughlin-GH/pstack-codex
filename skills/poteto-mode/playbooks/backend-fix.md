@@ -1,5 +1,7 @@
 ### Showpass backend fix
 
+Use the agy fix route after identifying the failing service behavior and focused check. See [Antigravity delegation](../references/agy.md).
+
 Use for scoped Django or backend work in `web-app`, including API behavior,
 calculations, reports, tasks, data repair scripts, and backend CI failures.
 
