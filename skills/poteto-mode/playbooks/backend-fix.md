@@ -21,6 +21,17 @@ calculations, reports, tasks, data repair scripts, and backend CI failures.
    using the current web-app template and title format. Keep local checks,
    Bitbucket CI, review, and deployment as separate states.
 
+## Current service contracts
+
+Read the checkout's `.agents/skills/service-rail/SKILL.md`. Its boundary/error,
+consistency/lock/effect, and pattern references own the detailed contract.
+Keep independently invoked services, queries, policies, and provider handlers
+in their own single-class modules. File count alone is not a refactoring goal.
+Use linear domain steps and explicit normalized values instead of request
+objects or mutable per-call service state. Boundary-only task enqueueing stays
+lock-free; the worker owns domain locks. Verify the operation against the
+current Service Rail contract before applying these rules to legacy paths.
+
 ## Service design for Liam's PRs
 
 Prefer a named service class with one clear public method for a business operation.

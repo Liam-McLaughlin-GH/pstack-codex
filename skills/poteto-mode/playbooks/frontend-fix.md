@@ -23,6 +23,13 @@ desktop, component, hook, API integration, and frontend CI work.
    GitHub template and frontend title rules. Keep local checks, hosted CI,
    review, browser QA, and deployment as separate states.
 
+For hosted CI, read the current `.github/workflows/test.yml` and
+`docs/workflows/turbo-ci-execution.md`. Test execution now has five lanes and a
+combined `test` result. One green shard is not a passing test gate. Reused builds
+and caches require their verified revision and configuration inputs; do not
+infer current-head success from a neighboring run. Diagnose affected-test
+selection against the actual PR base rather than upstream-only commits.
+
 Do not push, merge, resolve review threads, change PR state, or claim browser
 QA unless that action was authorized and actually performed. For a support
 hotfix, follow [Showpass hotfix](./hotfix.md) as the outer workflow.
