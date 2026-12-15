@@ -1,5 +1,7 @@
 ### Showpass hotfix
 
+Use the agy support route when the report has competing explanations. See [Antigravity delegation](../references/agy.md).
+
 Use this for a support-reported customer problem when the operator asks to apply a
 code hotfix. A Slack/Jira report alone requests investigation, not a code
 change. Start from the support evidence and keep the repair tied to the exact

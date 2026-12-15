@@ -1,5 +1,7 @@
 ### Bug fix
 
+Once the failing check exists, the agy fix route can delegate the scoped patch. See [Antigravity delegation](../references/agy.md).
+
 You own the task. Reproduce first, trace the mechanism, make the smallest
 evidence-backed change, and verify it on the same surface.
 

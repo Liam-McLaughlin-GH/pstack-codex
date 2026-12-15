@@ -1,5 +1,7 @@
 ### Opening a PR
 
+Use the agy review route once the base and head are fixed. See [Antigravity delegation](../references/agy.md).
+
 This is the handoff at the end of another playbook. It prepares a review
 package. It does not silently grant remote write access.
 
